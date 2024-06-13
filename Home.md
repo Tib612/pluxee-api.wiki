@@ -6,7 +6,7 @@ Different countries use different websites and URL parameters to access their ba
 ## Known Issues
 ### SSL Certificate Issue on [www.sodexo4you.be:443](https://www.sodexo4you.be:443)
 This error shows up:
-I checked the certificate authority of www.sodexo4you.be and it seems to be a problem with certificate. So, I temporarily disabled SSL verification with `verify=False`.
+I checked the certificate authority of www.sodexo4you.be and it seems to be a problem with certificate.
 
 ```bash
 openssl s_client -connect www.sodexo4you.be:443 -showcerts
@@ -70,7 +70,19 @@ SSL-Session:
 closed
 ```
 
+This is strange that the intermediate and root certificates are not found. So I downloaded them in chrome, and transformed them using this tutorial :
+<summary>Command Output</summary>
+```
+https://hackernoon.com/solving-the-dreadful-certificate-issues-in-python-requests-module
 
+openssl x509 -in www.users.pluxee.be.cer -inform PEM -outform DER -out www.users.pluxee.be.der
+openssl x509 -in USERTrust\ RSA\ Certification\ Authority.cer -inform PEM -outform DER -out USERTrust\ RSA\ Certification\ Authority.der
+openssl x509 -in Sectigo\ RSA\ Organization\ Validation\ Secure\ Server\ CA.cer -inform PEM -outform DER -out Sectigo\ RSA\ Organization\ Validation\ Secure\ Server\ CA.der
 
+openssl x509 -in www.users.pluxee.be.der -inform DER -outform PEM  >> consolidate.pem
+openssl x509 -in USERTrust\ RSA\ Certification\ Authority.der -inform DER -outform PEM  >> consolidate.pem
+openssl x509 -in Sectigo\ RSA\ Organization\ Validation\ Secure\ Server\ CA.der -inform DER -outform PEM  >> consolidate.pem
+```
+And use the pem file in my requests.
 
 
