@@ -74,7 +74,7 @@ closed
 This is strange that the intermediate and root certificates are not found. So I downloaded them in chrome, and transformed them using this tutorial :
 <details>
 <summary>Command Output</summary>
-```
+```plaintext
 https://hackernoon.com/solving-the-dreadful-certificate-issues-in-python-requests-module
 
 openssl x509 -in www.users.pluxee.be.cer -inform PEM -outform DER -out www.users.pluxee.be.der
@@ -86,6 +86,7 @@ openssl x509 -in USERTrust\ RSA\ Certification\ Authority.der -inform DER -outfo
 openssl x509 -in Sectigo\ RSA\ Organization\ Validation\ Secure\ Server\ CA.der -inform DER -outform PEM  >> consolidate.pem
 ```
 </details>
+
 And use the .pem file in my requests.
 
 
