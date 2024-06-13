@@ -1,16 +1,20 @@
-Welcome to the pluxee-api wiki!
+# Welcome to the pluxee-api Wiki!
 
-How to add support for your country:
-- Different country use different website and url parameters to access their balance therefore you may need to add a mapping between your country code and website or url parameters to use.
+## How to Add Support for Your Country
+Different countries use different websites and URL parameters to access their balance. Therefore, you may need to add a mapping between your country code and the website or URL parameters to use.
 
-Known issues:
-- SSL certificate issue on https://www.sodexo4you.be:443
+## Known Issues
+### SSL Certificate Issue on [www.sodexo4you.be:443](https://www.sodexo4you.be:443)
 This error shows up:
-urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='www.sodexo4you.be', port=443): Max retries exceeded with url: /fr?check_logged_in=1 (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1076)')))
+I checked the certificate authority of www.sodexo4you.be and it seems to be a problem with certificate. So, I temporarily disabled SSL verification with `verify=False`.
 
-I check the certificate authority of www.sodexo4you.be and it seems to be missing an intermediate certificate. So I disable SSL verification temporarily  with "verify=False".
-
+```bash
 openssl s_client -connect www.sodexo4you.be:443 -showcerts
+```
+<details>
+<summary>Command Output</summary>
+
+```plaintext
 Connecting to 193.70.72.38
 CONNECTED(00000005)
 depth=0 C=BE, ST=Brussels Hoofdstedelijk Gewest, O=Pluxee Belgium, CN=www.users.pluxee.be
@@ -28,7 +32,7 @@ Certificate chain
    a:PKEY: rsaEncryption, 2048 (bit); sigalg: RSA-SHA256
    v:NotBefore: Mar 19 00:00:00 2024 GMT; NotAfter: Apr 19 23:59:59 2025 GMT
 -----BEGIN CERTIFICATE-----
-...trucated
+...truncated
 -----END CERTIFICATE-----
 ---
 Server certificate
@@ -64,3 +68,9 @@ SSL-Session:
     Extended master secret: yes
 ---
 closed
+```
+
+
+
+
+
