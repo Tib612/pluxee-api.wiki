@@ -4,7 +4,13 @@
 Different countries use different websites and URL parameters to access their balance. Therefore, you may need to add a mapping between your country code and the website or URL parameters to use.
 
 ## Known Issues
-### SSL Certificate Issue on [www.sodexo4you.be:443](https://www.sodexo4you.be:443)
+### aia.InvalidCAError: Root not in trusted database
+On some system such as raspberry pi you may encounter this error.
+The problem occurs because the system certificates are not used correctly.
+To fix it you can install the aia package locally by cloning https://github.com/danilobellini/aia and do the following modification:
+- add an import: import certifi
+- replace line 100 self._context.load_default_certs() by self._context.load_verify_locations(certifi.where())
+### SSL Certificate Issue on [www.sodexo4you.be:443](https://www.sodexo4you.be:443) => FIXED
 This error shows up:
 I checked the certificate authority of www.sodexo4you.be and it seems to be a problem with certificate.
 
