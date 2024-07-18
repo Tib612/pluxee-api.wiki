@@ -10,6 +10,7 @@ The problem occurs because the system certificates are not used correctly.
 To fix it you can install the aia package locally by cloning https://github.com/danilobellini/aia and do the following modification:
 - add an import: import certifi
 - replace line 100 self._context.load_default_certs() by self._context.load_verify_locations(certifi.where())
+
 Then you can install the aia package locally: pip install -e .
 ### SSL Certificate Issue on [www.sodexo4you.be:443](https://www.sodexo4you.be:443) => FIXED
 This error shows up:
