@@ -4,6 +4,8 @@
 Different countries use different websites and URL parameters to access their balance. Therefore, you may need to add a mapping between your country code and the website or URL parameters to use.
 
 ## Known Issues
+### aia library seems not to work under windows os.
+Make a PR to fix it.
 ### aia.InvalidCAError: Root not in trusted database
 On some system such as raspberry pi you may encounter this error.
 The problem occurs because the system certificates are not used correctly.
